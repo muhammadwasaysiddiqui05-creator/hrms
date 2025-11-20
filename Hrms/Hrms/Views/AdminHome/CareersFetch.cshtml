@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Hrms.Models.UserModels.CareerApplication>
+
+@{
+    ViewBag.Title = "Career Applications";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Career Applications</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Position</th>
+            <th>Resume</th>
+            <th>Date Applied</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.FullName</td>
+                <td>@c.Email</td>
+                <td>@c.Phone</td>
+                <td>@c.Position</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(c.ResumePath))
+                    {
+                        <a href="@c.ResumePath" target="_blank" class="btn btn-sm btn-primary">View Resume</a>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Not Uploaded</span>
+                    }
+
+                    <a href="@Url.Action("CareersDelete", "Home", new { id = @c.Id })"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this career?');">
+                        Delete
+                    </a>
+                </td>
+                <td>@c.DateApplied.ToString("dd-MMM-yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,257 @@
+﻿
+
+
+
+@{
+    ViewBag.Title = "HRMS - Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/hero_1.jpg")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Empower Your Workforce with <strong>Smart HR Solutions</strong>
+                </h1>
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Streamline employee management, attendance, payroll, and more — all in one HRMS platform designed to simplify your business operations.
+                </p>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="btn btn-primary py-3 px-4 mr-3">Get Started</a>
+                    <a href="#" class="text-white">Learn More</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="templateux-section pt-5 pb-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Employee Management -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="card h-100 shadow-sm border-0 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <img src="/images/flaticon/svg/employee.png" alt="Employee" class="img-fluid" style="max-width:80px;">
+                        </div>
+                        <h5 class="card-title mb-3">Employee Management</h5>
+                        <p class="card-text text-muted mb-4">
+                            Monitor and manage your workforce seamlessly. Get insights into employee performance, attendance, and leave records—all in one centralized dashboard.
+                        </p>
+                        <a href="/Home/EmployeeTeams" class="btn btn-primary btn-sm">View Employee Teams</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance & Leave -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="700">
+                <div class="card h-100 shadow-sm border-0 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <img src="/images/flaticon/svg/attendence.png" alt="Attendance" class="img-fluid" style="max-width:80px;">
+                        </div>
+                        <h5 class="card-title mb-3">Attendance & Leave</h5>
+                        <p class="card-text text-muted mb-4">
+                            Automate attendance tracking and leave requests with real-time reports.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="/Home/MyAttendence" class="btn btn-primary btn-sm">View Attendance</a>
+                            <a href="/Home/MyLeaves" class="btn btn-success btn-sm">View Leaves</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payroll Management -->
+            @* <div class="col-md-4" data-aos="fade-up" data-aos-delay="800">
+                <div class="card h-100 shadow-sm border-0 text-center">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <img src="/images/flaticon/svg/payroll.png" alt="Payroll" class="img-fluid" style="max-width:80px;">
+                        </div>
+                        <h5 class="card-title mb-3">Payroll Management</h5>
+                        <p class="card-text text-muted mb-4">
+                            Process salaries accurately with automated tax, deduction, and bonus calculations.
+                        </p>
+                        <a href="#" class="btn btn-primary btn-sm">Explore</a>
+                    </div>
+                </div>
+            </div> *@
+
+        </div>
+    </div>
+</div>
+
+
+<!-- About Section -->
+<div class="templateux-section">
+    <div class="container" data-aos="fade-up">
+        <div class="row">
+            <div class="col-lg-7">
+                <h2 class="mb-5">About Our HRMS</h2>
+                <div class="owl-carousel wide-slider">
+                    <div class="item"><img src="/images/hrms3.jpg" alt="HRMS System" class="img-fluid"></div>
+                    @* <div class="item"><img src="images/hrms2.jpg" alt="HRMS Tools" class="img-fluid"></div>
+                    <div class="item"><img src="images/hrms3.jpg" alt="HRMS Dashboard" class="img-fluid"></div> *@
+                </div>
+            </div>
+            <div class="col-lg-5 pl-lg-5">
+                <h2 class="mb-5">Why Choose Us?</h2>
+                <div class="accordion" id="accordionExample">
+                    <div class="accordion-item">
+                        <h2 class="mb-0 rounded mb-2">
+                            <a href="#" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Easy Integration
+                            </a>
+                        </h2>
+                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <p>
+                                    Our HRMS seamlessly integrates with your existing business systems and databases, eliminating the need for complex setups or manual data migration.
+                                    Whether you use ERP systems, payroll software, or attendance tracking tools, our solution ensures smooth connectivity and synchronization, saving you time and reducing operational errors.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="mb-0 rounded mb-2">
+                            <a href="#" class="collapsed" data-toggle="collapse" data-target="#collapseTwo">
+                                Secure and Scalable
+                            </a>
+                        </h2>
+                        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <p>
+                                    We provide enterprise-grade security to protect your sensitive HR data, including employee records, payroll details, and performance metrics.
+                                    Our scalable architecture allows your HRMS to grow with your organization, accommodating increasing users, departments, and data volume without compromising performance.
+                                    You can confidently expand operations knowing that your system is robust and future-ready.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="mb-0 rounded mb-2">
+                            <a href="#" class="collapsed" data-toggle="collapse" data-target="#collapseThree">
+                                Real-Time Analytics
+                            </a>
+                        </h2>
+                        <div id="collapseThree" class="collapse" data-parent="#accordionExample">
+                            <div class="accordion-body">
+                                <p>
+                                    Access real-time insights into your workforce with our advanced analytics tools.
+                                    Generate instant HR reports, visualize trends in employee performance, attendance, and recruitment, and make informed, data-driven decisions.
+                                    Our analytics dashboard helps you identify potential issues early, optimize workforce planning, and improve overall organizational efficiency.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="templateux-section bg-light py-5" id="templateux-counter-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md text-center">
+                <div class="templateux-counter">
+                    <span class="templateux-number" data-number="150">0</span>
+                    <span class="templateux-label">Companies Onboard</span>
+                </div>
+            </div>
+            <div class="col-md text-center">
+                <div class="templateux-counter">
+                    <span class="templateux-number" data-number="12000">0</span>
+                    <span class="templateux-label">Active Employees</span>
+                </div>
+            </div>
+            <div class="col-md text-center">
+                <div class="templateux-counter">
+                    <span class="templateux-number" data-number="10">0</span>
+                    <span class="templateux-label">Years of Excellence</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Team Section -->
+<div class="templateux-section pb-0">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2>Our HR Leadership</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Team Member 1 -->
+            <div class="col-md-4">
+                <div class="staff" style="background-image: url('@Url.Content("~/images/person_2.jpg")');">
+                    <a href="#" class="desc">
+                        <h3>Sarah Johnson</h3>
+                        <span>Chief HR Officer</span>
+                        <div class="parag">
+                            <p>Oversees all HR policies and ensures workforce efficiency and satisfaction.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="col-md-4">
+                <div class="staff" style="background-image: url('@Url.Content("~/images/person_1.jpg")');">
+                    <a href="#" class="desc">
+                        <h3>Michael Brown</h3>
+                        <span>Head of Recruitment</span>
+                        <div class="parag">
+                            <p>Leads global hiring initiatives ensuring the right talent joins every team.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="col-md-4">
+                <div class="staff" style="background-image: url('@Url.Content("~/images/person_3.jpg")');">
+                    <a href="#" class="desc">
+                        <h3>Emily Davis</h3>
+                        <span>Payroll & Compliance Head</span>
+                        <div class="parag">
+                            <p>Ensures timely payroll and legal compliance across all HR processes.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials -->
+<div class="templateux-section">
+    <div class="container text-center">
+        <h2>What Our Clients Say</h2>
+        <div class="owl-carousel wide-slider-testimonial mt-4">
+            <div class="item">
+                <blockquote class="block-testomonial">
+                    <p>&ldquo;This HRMS transformed our organization — payroll, attendance, and reporting became effortless!&rdquo;</p>
+                    <p><cite>John Roberts, HR Director, GlobalTech</cite></p>
+                </blockquote>
+            </div>
+            <div class="item">
+                <blockquote class="block-testomonial">
+                    <p>&ldquo;Excellent tool for managing workforce operations and compliance. Highly recommended!&rdquo;</p>
+                    <p><cite>Lisa White, CEO, SkyBridge Ltd.</cite></p>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</div>

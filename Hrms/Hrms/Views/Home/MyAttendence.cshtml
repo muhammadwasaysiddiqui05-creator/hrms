@@ -1,0 +1,99 @@
+﻿@model List<Hrms.Models.UserModels.Attendence>
+
+@{
+    ViewBag.Title = "My Attendance";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // aapka main layout
+}
+
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/hero_1.jpg")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Smarter HR Management for a <strong>Productive Workplace</strong>
+                </h1>
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Manage attendance, leaves, payroll, employee records and more — all seamlessly integrated into one powerful HRMS platform built for efficiency.
+                </p>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="btn btn-primary py-3 px-4 mr-3">Get Started</a>
+                    <a href="#" class="text-white">Explore Features</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<br />
+<br />
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="@Url.Action("AttendenceCreate", "Home")" class="btn btn-primary">
+            + Add Attendance
+        </a>
+    </div>
+
+    <!-- Attendance Stats -->
+    <div class="mb-3">
+        <strong>Total Days:</strong> @ViewBag.TotalDays |
+        <strong>Present:</strong> @ViewBag.PresentDays |
+        <strong>Absent:</strong> @ViewBag.AbsentDays |
+        <strong>Attendance %:</strong> @ViewBag.AttendancePercent.ToString("0.##") %
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(item.Date.Value.ToString("yyyy-MM-dd"))</td>
+                            <td>@(item.CheckIn.HasValue? item.CheckIn.Value.ToString(@"hh\:mm") : "-")</td>
+                            <td>@(item.CheckOut.HasValue? item.CheckOut.Value.ToString(@"hh\:mm") : "-")</td>
+                            <td>@item.Status</td> <!-- Directly use DB value -->
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center">No attendance records found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="templateux-section">
+    <div class="container text-center">
+        <h2>What Our Clients Say</h2>
+        <div class="owl-carousel wide-slider-testimonial mt-4">
+            <div class="item">
+                <blockquote class="block-testomonial">
+                    <p>&ldquo;This HRMS transformed our organization — payroll, attendance, and reporting became effortless!&rdquo;</p>
+                    <p><cite>John Roberts, HR Director, GlobalTech</cite></p>
+                </blockquote>
+            </div>
+            <div class="item">
+                <blockquote class="block-testomonial">
+                    <p>&ldquo;Excellent tool for managing workforce operations and compliance. Highly recommended!&rdquo;</p>
+                    <p><cite>Lisa White, CEO, SkyBridge Ltd.</cite></p>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</div>

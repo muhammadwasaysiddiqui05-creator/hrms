@@ -1,0 +1,16 @@
+﻿@model Hrms.Models.UserModels.User
+@{
+    ViewBag.Title = "Employee Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Employee Details</h2>
+
+<div class="card p-3">
+    <p><strong>Name:</strong> @Model.FullName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Role:</strong> @Model.Role</p>
+    <p><strong>Joined On:</strong> @Model.DateCreated.ToShortDateString()</p>
+</div>
+
+<a class="btn btn-secondary mt-3" asp-action="Employees">Back</a>

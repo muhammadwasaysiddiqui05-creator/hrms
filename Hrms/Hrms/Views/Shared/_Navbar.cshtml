@@ -1,0 +1,46 @@
+﻿<header class="templateux-navbar" role="banner">
+    <div class="container" data-aos="fade-down">
+        <div class="row">
+            <div class="col-3 templateux-logo">
+                <a class="animsition-link">HumanResources</a>
+            </div>
+            <nav class="col-9 site-nav">
+                <button class="d-block d-md-none hamburger hamburger--spin templateux-toggle templateux-toggle-light ml-auto templateux-toggle-menu"
+                        data-toggle="collapse" data-target="#mobile-menu" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="hamburger-box">
+                        <span class="hamburger-inner"></span>
+                    </span>
+                </button>
+                <ul class="sf-menu templateux-menu d-none d-md-block">
+                    <li class="active">
+                        <a href="@Url.Action("Index", "Home")" class="animsition-link">Home</a>
+                    </li>
+                    <li><a href="@Url.Action("About", "Home")" class="animsition-link">About</a></li>
+                    <li><a href="@Url.Action("Service", "Home")" class="animsition-link">Services</a></li>
+                    <li><a href="@Url.Action("Blog", "Home")" class="animsition-link">Blog</a></li>
+                    <li><a href="@Url.Action("ContactUs", "ContactUs")" class="animsition-link">Contact</a></li>
+                    <li><a href="@Url.Action("Profile", "Home")" class="animsition-link">Profile</a></li>
+
+                    @* Conditional Login/Logout *@
+                    @if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <li class ="nav-item">
+                            @* <span class="me-2">Hello, @Context.Session.GetString("UserEmail")</span> *@
+                            <a class="nav-link" href="@Url.Action("Logout", "Home")" class="">Logout</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Login", "Home")">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Signup", "Home")">Sign Up</a>
+                        </li>
+                    }
+
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,219 @@
+﻿@* @{
+    ViewBag.Title = "Sign Up";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Create Your Account</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Signup" method="post">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" name="fullName" placeholder="Enter your full name" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                    </form>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+                    }
+
+                    <div class="text-center mt-3">
+                        Already have an account? <a asp-action="Login" asp-controller="Home">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+
+@{
+    ViewBag.Title = "Sign Up";
+    Layout = null;
+}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Bootstrap (needed since Layout=null) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #0d47a1;
+        font-family: 'Poppins', sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .signup-box {
+        width: 85%;
+        max-width: 1000px;
+        background-color: #f4f7ff;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 60px 70px;
+    }
+
+    .signup-form {
+        width: 50%;
+    }
+
+        .signup-form h2 {
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .signup-form p {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .signup-form a {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .signup-form a:hover {
+                text-decoration: underline;
+            }
+
+    label {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 25px;
+        border: 1px solid #ccc;
+        padding: 10px 20px;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        background: linear-gradient(90deg, #0d47a1, #1565c0);
+        border: none;
+        border-radius: 25px;
+        padding: 10px;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        box-shadow: 0 4px 10px rgba(13, 71, 161, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .btn-submit:hover {
+            background: linear-gradient(90deg, #08306b, #0d47a1);
+            transform: translateY(-2px);
+        }
+
+    .form-check-label {
+        font-size: 13px;
+        color: #555;
+    }
+
+    .signup-image {
+        width: 45%;
+        text-align: center;
+    }
+
+        .signup-image img {
+            width: 100%;
+            max-width: 400px;
+        }
+
+    /* Responsive Fix */
+    @@media (max-width: 768px) {
+        .signup-box
+
+    {
+        flex-direction: column;
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    .signup-form {
+        width: 100%;
+    }
+
+    .signup-image {
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    }
+</style>
+
+<div class="signup-box">
+    <!-- Left Side (Form) -->
+    <div class="signup-form">
+        <h2>Sign up</h2>
+        <p>
+            Already have an account?
+            <a asp-action="Login" asp-controller="Home">Login here</a>
+        </p>
+
+        <form asp-action="Signup" method="post">
+            <label for="fullName" class="form-label">Name</label>
+            <input type="text" class="form-control" id="fullName" name="fullName" placeholder="Enter your name here" required />
+
+            <label for="email" class="form-label">Email Id</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email here" required />
+
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password here" required />
+
+            <div class="form-check mb-3 mt-2">
+                <input class="form-check-input" type="checkbox" id="termsCheck" required />
+                <label class="form-check-label" for="termsCheck">
+                    By signing up, you agree to receive updates and special offers.
+                </label>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+        }
+    </div>
+
+    <!-- Right Side (Image) -->
+    <div class="signup-image">
+        <img src="~/images/edit.png" alt="Signup Illustration" />
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

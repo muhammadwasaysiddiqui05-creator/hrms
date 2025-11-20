@@ -1,0 +1,48 @@
+﻿@model Hrms.Models.UserModels.Leaves
+@{
+    ViewBag.Title = "Add/Edit Leave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/edit.png")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Empower Your Workforce with <strong>Smart HR Solutions</strong>
+                </h1>
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Streamline employee management, attendance, payroll, and more — all in one HRMS platform designed to simplify your business operations.
+                </p>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="btn btn-primary py-3 px-4 mr-3">Get Started</a>
+                    <a href="#" class="text-white">Learn More</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>@ViewBag.Title</h2>
+
+<form asp-action="@ViewBag.Action" method="post">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label>Employee</label>
+        @Html.DropDownList("EmployeeId", (SelectList)ViewBag.Employees, "Select Employee", new { @class = "form-control" })
+    </div>
+    <div class="mb-3">
+        <label>Leave Type</label>
+        <input type="text" name="LeaveType" class="form-control" value="@Model?.LeaveType" required />
+    </div>
+    <div class="mb-3">
+        <label>Start Date</label>
+        <input type="date" name="StartDate" class="form-control" value="@Model?.StartDate.ToString("yyyy-MM-dd")" required />
+    </div>
+    <div class="mb-3">
+        <label>End Date</label>
+        <input type="date" name="EndDate" class="form-control" value="@Model?.EndDate.ToString("yyyy-MM-dd")" required />
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-action="MyLeaves">Cancel</a>
+</form>

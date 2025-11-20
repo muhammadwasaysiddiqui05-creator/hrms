@@ -1,0 +1,53 @@
+﻿@model Hrms.Models.UserModels.Attendence
+@{
+    ViewBag.Title = "Add/Edit Attendance";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<form method="post" asp-action="@ViewBag.Action">
+    @Html.AntiForgeryToken()
+
+    <!-- Hidden Id for Edit -->
+    <input type="hidden" name="Id" value="@Model?.Id" />
+
+    <!-- Employee Dropdown -->
+    <div class="mb-3">
+        <label>Employee</label>
+        @Html.DropDownList("EmployeeId", (SelectList)ViewBag.Employees, "Select Employee", new { @class = "form-control" })
+    </div>
+
+    <!-- Date Picker -->
+    <div class="mb-3">
+        <label>Date</label>
+        <input type="date" name="Date" class="form-control"
+               value="@(Model?.Date.HasValue == true ? Model.Date.Value.ToString("yyyy-MM-dd") : "")"
+               required />
+    </div>
+
+    <!-- Check-In Time -->
+    <div class="mb-3">
+        <label>Check-In</label>
+        <input type="time" name="CheckIn" class="form-control"
+               value="@(Model?.CheckIn.HasValue == true ? Model.CheckIn.Value.ToString(@"hh\:mm") : "")"
+               required />
+    </div>
+
+    <!-- Check-Out Time -->
+    <div class="mb-3">
+        <label>Check-Out</label>
+        <input type="time" name="CheckOut" class="form-control"
+               value="@(Model?.CheckOut.HasValue == true ? Model.CheckOut.Value.ToString(@"hh\:mm") : "")"
+               required />
+    </div>
+
+    <!-- Status Dropdown -->
+    <div class="mb-3">
+        <label>Status</label>
+        @Html.DropDownList("Status", (SelectList)ViewBag.StatusList, "Select Status", new { @class = "form-control" })
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-action="AttendenceIndex">Cancel</a>
+</form>

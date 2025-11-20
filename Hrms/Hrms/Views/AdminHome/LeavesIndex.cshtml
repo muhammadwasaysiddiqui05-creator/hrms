@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Hrms.Models.UserModels.Leaves>
+@{
+    ViewBag.Title = "Leaves";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>📝 Leaves</h2>
+
+@* <a class="btn btn-success mb-3" asp-action="LeavesCreate">Add Leave</a> *@
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leave in Model)
+        {
+            <tr>
+                <td>@leave.Employee.FullName</td>
+                <td>@leave.LeaveType</td>
+                <td>@leave.StartDate.ToShortDateString()</td>
+                <td>@leave.EndDate.ToShortDateString()</td>
+                <td>
+                    @if (leave.Status == "Pending")
+                    {
+                        <span class="badge bg-warning text-dark">@leave.Status</span>
+                    }
+                    else if (leave.Status == "Approved")
+                    {
+                        <span class="badge bg-success">@leave.Status</span>
+                    }
+                    else if (leave.Status == "Rejected")
+                    {
+                        <span class="badge bg-danger">@leave.Status</span>
+                    }
+                </td>
+                <td>
+                    @if (leave.Status == "Pending")
+                    {
+                        <form asp-action="UpdateLeaveStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="leaveId" value="@leave.Id" />
+                            <input type="hidden" name="status" value="Approved" />
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form asp-action="UpdateLeaveStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="leaveId" value="@leave.Id" />
+                            <input type="hidden" name="status" value="Rejected" />
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+                    <!-- Keep existing edit/delete if needed -->
+                    <a class="btn btn-info btn-sm" asp-action="LeavesEdit" asp-route-id="@leave.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="LeavesDelete" asp-route-id="@leave.Id"
+                       onclick="return confirm('Delete this leave?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

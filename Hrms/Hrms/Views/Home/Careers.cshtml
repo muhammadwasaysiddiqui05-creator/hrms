@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Careers";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/career_banner.jpg")'); background-size: cover; background-position: center;">
+    @* <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Build Your Future with Our <strong>Growing Team</strong>
+                </h1>
+
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Explore exciting career opportunities and join a workplace where talent is valued,
+                    ideas are encouraged, and growth never stops.
+                </p>
+
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="/Career/Jobs" class="btn btn-primary py-3 px-4 mr-3">View Open Positions</a>
+                    <a href="/Career/About" class="text-white">Why Join Us?</a>
+                </p>
+
+            </div>
+        </div>
+    </div> *@
+</div>
+
+
+<div class="container pt-5 pb-5">
+    <h2 class="mb-4">Careers</h2>
+    <p class="text-muted mb-4">Join our team! Explore current job openings and apply to become a part of our HRMS-powered organization.</p>
+
+    <div class="row g-4">
+        <!-- HR Manager -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">HR Manager</h5>
+                    <p class="card-text">Manage HR operations, employee relations, and recruitment processes.</p>
+                    <a href="@Url.Action("CareersApply", "Home", new { position = "HR Manager" })" class="btn btn-primary btn-sm">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payroll Specialist -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Payroll Specialist</h5>
+                    <p class="card-text">Handle payroll processing, benefits administration, and compliance reporting.</p>
+                    <a href="@Url.Action("CareersApply", "Home", new { position = "Payroll Specialist" })" class="btn btn-primary btn-sm">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recruitment Coordinator -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Recruitment Coordinator</h5>
+                    <p class="card-text">Coordinate hiring processes, schedule interviews, and maintain candidate records.</p>
+                    <a href="@Url.Action("CareersApply", "Home", new { position = "Recruitment Coordinator" })" class="btn btn-primary btn-sm">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training & Development Officer -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Training & Development Officer</h5>
+                    <p class="card-text">Design and deliver employee training programs and monitor skill development.</p>
+                    <a href="@Url.Action("CareersApply", "Home", new { position = "Training & Development Officer" })" class="btn btn-primary btn-sm">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- HR Analyst -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">HR Analyst</h5>
+                    <p class="card-text">Analyze HR data, generate reports, and support strategic decision-making.</p>
+                    <a href="@Url.Action("CareersApply", "Home", new { position = "HR Analyst" })" class="btn btn-primary btn-sm">Apply Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Relations Specialist -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Employee Relations Specialist</h5>
+                    <p class="card-text">Manage employee relations, resolve conflicts, and ensure policy compliance.</p>
+                    <a href="@Url.Action("CareersApply", "Home", new { position = "Employee Relations Specialist" })" class="btn btn-primary btn-sm">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

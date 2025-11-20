@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Hrms.Models.UserModels.Attendence>
+@{
+    ViewBag.Title = "Attendance";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>🕒 Attendance</h2>
+
+@* <a class="btn btn-success mb-3" asp-action="AttendenceCreate">Add Attendance</a> *@
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Date</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Employee.FullName</td>
+                <td>@a.Date.Value.ToShortDateString()</td>
+                <td>@a.CheckIn</td>
+                <td>@a.CheckOut</td>
+                <td>@a.Status</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="AttendenceEdit" asp-route-id="@a.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="AttendenceDelete" asp-route-id="@a.Id"
+                       onclick="return confirm('Delete this record?')">Delete</a>
+                    <a class="btn btn-secondary btn-sm" asp-action="AttendenceDetails" asp-route-id="@a.Id">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

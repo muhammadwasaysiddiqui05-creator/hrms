@@ -1,0 +1,58 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - HumanResources</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Template CSS -->
+    <link href="~/css/bootstrap/bootstrap-grid.css" rel="stylesheet" />
+    <link href="~/css/bootstrap/bootstrap-reboot.css" rel="stylesheet" />
+    <link href="~/css/bootstrap/bootstrap.css" rel="stylesheet" />  <!-- fixed: removed underscore -->
+    <link href="~/css/extras/animsition.min.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="~/css/style.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+    @Html.Partial("_Navbar")  <!-- fixed: added underscore to match file name -->
+    <!-- Page Body -->
+
+        @RenderBody()
+    
+
+    <!-- Footer -->
+    @Html.Partial("_Footer")  <!-- fixed: added underscore -->
+    <!-- Scripts (move jQuery first for dependency order) -->
+    <script src="~/js/extras/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+mn 
+    <script src="~/js/extras/popper.min.js"></script>
+    <script src="~/js/extras/bootstrap.min.js"></script>
+    <script src="~/js/extras/aos.min.js"></script>
+    <script src="~/js/extras/owl.carousel.min.js"></script>
+    <script src="~/js/extras/jquery.waypoints.min.js"></script>
+    <script src="~/js/extras/jquery.animateNumber.min.js"></script>
+    <script src="~/js/extras/jquery.fancybox.min.js"></script>
+    <script src="~/js/extras/jquery.magnific-popup.min.js"></script>
+    <script src="~/js/extras/magnific-popup-options.js"></script>
+    <script src="~/js/extras/scrollax.min.js"></script>
+    <script src="~/js/extras/superfish.min.js"></script>
+    <script src="~/js/extras/hoverIntent.js"></script>
+    <script src="~/js/extras/animsition.min.js"></script>
+    <script src="~/js/google-map.js"></script>
+    <script src="~/js/scripts.js"></script>
+    <script src="~/js/scripts-all.js"></script>
+    <script src="~/js/main.js"></script>
+    <script src="~/js/site.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

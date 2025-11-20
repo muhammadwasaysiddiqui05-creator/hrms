@@ -1,0 +1,17 @@
+﻿@model Hrms.Models.UserModels.Attendence
+@{
+    ViewBag.Title = "Attendance Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Attendance Details</h2>
+
+<div class="card p-3">
+    <p><strong>Employee:</strong> @Model.Employee.FullName</p>
+    <p><strong>Date:</strong> @(Model?.Date.HasValue == true ? Model.Date.Value.ToShortDateString() : "-")</p>
+    <p><strong>Check-In:</strong> @Model.CheckIn</p>
+    <p><strong>Check-Out:</strong> @Model.CheckOut</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+</div>
+
+<a class="btn btn-secondary mt-3" asp-action="AttendenceIndex">Back</a>

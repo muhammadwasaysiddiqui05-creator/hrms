@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Hrms.Models.UserModels.Leaves>
+
+@{
+    ViewBag.Title = "My Leaves";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/hero_1.jpg")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Empower Your Workforce with <strong>Smart HR Solutions</strong>
+                </h1>
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Streamline employee management, attendance, payroll, and more — all in one HRMS platform designed to simplify your business operations.
+                </p>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="btn btn-primary py-3 px-4 mr-3">Get Started</a>
+                    <a href="#" class="text-white">Learn More</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<br />
+<div class="container">
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My Leaves</h2>
+    <a href="@Url.Action("LeavesCreate", "Home")" class="btn btn-primary">
+        + Add Leave
+    </a>
+</div>
+
+<div class="table-responsive mt-3">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var leave in Model)
+            {
+                <tr>
+                    <td>@leave.LeaveType</td>
+                    <td>@leave.StartDate.ToShortDateString()</td>
+                    <td>@leave.EndDate.ToShortDateString()</td>
+                    <td>@leave.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+</div>
+<!-- Stats Section -->
+<div class="templateux-section bg-light py-5" id="templateux-counter-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md text-center">
+                <div class="templateux-counter">
+                    <span class="templateux-number" data-number="150">0</span>
+                    <span class="templateux-label">Companies Onboard</span>
+                </div>
+            </div>
+            <div class="col-md text-center">
+                <div class="templateux-counter">
+                    <span class="templateux-number" data-number="12000">0</span>
+                    <span class="templateux-label">Active Employees</span>
+                </div>
+            </div>
+            <div class="col-md text-center">
+                <div class="templateux-counter">
+                    <span class="templateux-number" data-number="10">0</span>
+                    <span class="templateux-label">Years of Excellence</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

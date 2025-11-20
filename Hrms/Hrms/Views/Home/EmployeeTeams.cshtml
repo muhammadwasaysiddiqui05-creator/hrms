@@ -1,0 +1,74 @@
+﻿@model IEnumerable<Hrms.Models.UserModels.User>
+
+@{
+    ViewBag.Title = "Employees";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/hero_1.jpg")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Empower Your Workforce with <strong>Smart HR Solutions</strong>
+                </h1>
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Streamline employee management, attendance, payroll, and more — all in one HRMS platform designed to simplify your business operations.
+                </p>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="btn btn-primary py-3 px-4 mr-3">Get Started</a>
+                    <a href="#" class="text-white">Learn More</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-4">Employee List</h2>
+<a class="btn btn-success mb-3" asp-action="EmployeeTeamsCreate">Add Employee</a>
+
+<div class="row">
+    @foreach (var emp in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+
+                <!-- Employee Image -->
+                <img src="@(string.IsNullOrEmpty(emp.ImageUrl) ? "/images/default-user.png" : emp.ImageUrl)"
+                     class="card-img-top"
+                     style="height: 220px; object-fit: cover;" />
+
+                <div class="card-body">
+                    <h5 class="card-title">@emp.FullName</h5>
+                    <p class="card-text"><strong>Email:</strong> @emp.Email</p>
+                    <p class="card-text"><strong>Phone:</strong> @emp.Phone</p>
+                    <p class="card-text"><strong>Department:</strong> @(emp.Department ?? "N/A")</p>
+                    <p class="card-text"><strong>Role:</strong> @emp.Role</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Testimonials -->
+<div class="templateux-section">
+    <div class="container text-center">
+        <h2>What Our Clients Say</h2>
+        <div class="owl-carousel wide-slider-testimonial mt-4">
+            <div class="item">
+                <blockquote class="block-testomonial">
+                    <p>&ldquo;This HRMS transformed our organization — payroll, attendance, and reporting became effortless!&rdquo;</p>
+                    <p><cite>John Roberts, HR Director, GlobalTech</cite></p>
+                </blockquote>
+            </div>
+            <div class="item">
+                <blockquote class="block-testomonial">
+                    <p>&ldquo;Excellent tool for managing workforce operations and compliance. Highly recommended!&rdquo;</p>
+                    <p><cite>Lisa White, CEO, SkyBridge Ltd.</cite></p>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</div>
+

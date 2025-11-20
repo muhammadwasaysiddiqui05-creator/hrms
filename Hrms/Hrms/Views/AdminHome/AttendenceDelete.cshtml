@@ -1,0 +1,14 @@
+﻿@model Hrms.Models.UserModels.Attendence
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-5 text-center p-4 rounded shadow" style="background:linear-gradient(to right,#f8d7da,#fff);max-width:600px;">
+    <h3 class="text-danger mb-3">Delete Attendance Record</h3>
+    <p>Are you sure you want to delete the record for <strong>@Model.Employee.FullName</strong> on <strong>@Model.Date.Value.ToShortDateString()</strong>?</p>
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

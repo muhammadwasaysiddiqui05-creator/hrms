@@ -1,0 +1,29 @@
+﻿@model Hrms.Models.UserModels.Leaves
+@{
+    ViewBag.Title = "Add/Edit Leave";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<form asp-action="@ViewBag.Action" method="post">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label>Employee</label>
+        @Html.DropDownList("EmployeeId", (SelectList)ViewBag.Employees, "Select Employee", new { @class = "form-control" })
+    </div>
+    <div class="mb-3">
+        <label>Leave Type</label>
+        <input type="text" name="LeaveType" class="form-control" value="@Model?.LeaveType" required />
+    </div>
+    <div class="mb-3">
+        <label>Start Date</label>
+        <input type="date" name="StartDate" class="form-control" value="@Model?.StartDate.ToString("yyyy-MM-dd")" required />
+    </div>
+    <div class="mb-3">
+        <label>End Date</label>
+        <input type="date" name="EndDate" class="form-control" value="@Model?.EndDate.ToString("yyyy-MM-dd")" required />
+    </div>
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-action="LeavesIndex">Cancel</a>
+</form>

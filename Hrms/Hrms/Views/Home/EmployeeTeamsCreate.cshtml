@@ -1,0 +1,90 @@
+﻿@model Hrms.Models.UserModels.User
+@{
+    ViewBag.Title = "Employees";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/hero_3.jpg")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Empower Your Workforce with <strong>Smart HR Solutions</strong>
+                </h1>
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Streamline employee management, attendance, payroll, and more — all in one HRMS platform designed to simplify your business operations.
+                </p>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="btn btn-primary py-3 px-4 mr-3">Get Started</a>
+                    <a href="#" class="text-white">Learn More</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="text-center mt-3">Add New Employee</h2>
+
+<div class="container mt-4 p-4 shadow rounded bg-white" style="max-width: 650px;">
+    <form asp-action="EmployeeTeamsCreate" method="post" enctype="multipart/form-data">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- FULL NAME -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Full Name</label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Password</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <!-- PHONE -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Phone</label>
+            <input asp-for="Phone" class="form-control" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <!-- DEPARTMENT -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Department</label>
+            <input asp-for="Department" class="form-control" />
+        </div>
+
+        <!-- IMAGE UPLOAD -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Profile Image</label>
+            <input type="file" asp-for="ImageFile" class="form-control" />
+
+            <img id="previewImg" src="/images/default-user.png"
+                 class="mt-3 border rounded" style="width:120px; height:120px; object-fit:cover;" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Save Employee</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = () => document.getElementById("previewImg").src = reader.result;
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

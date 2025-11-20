@@ -1,0 +1,26 @@
+﻿body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #d0e7ff, #ffffff);
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #0d6efd, #0dcaf0);
+}
+
+    .sidebar h3, .sidebar .nav-link {
+        color: #fff !important;
+    }
+
+        .sidebar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+.card-gradient {
+    background: linear-gradient(135deg, #eaf6ff, #d4edff);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}

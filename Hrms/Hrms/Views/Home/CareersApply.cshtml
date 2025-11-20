@@ -1,0 +1,74 @@
+﻿@model Hrms.Models.UserModels.CareerApplication
+@{
+    ViewBag.Title = "Apply for Job";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/career_banner.jpg")'); background-size: cover; background-position: center;">
+    @* <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Build Your Future with Our <strong>Career Opportunities</strong>
+                </h1>
+
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Join our team and grow your career in a professional and friendly environment.
+                    Explore open positions and apply easily with our smooth hiring process.
+                </p>
+
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="/Career/Apply" class="btn btn-primary py-3 px-4 mr-3">Apply Now</a>
+                    <a href="/Career" class="text-white">View Open Jobs</a>
+                </p>
+
+            </div>
+        </div>
+    </div> *@
+</div>
+
+<div class="container pt-5 pb-5">
+    <h2 class="mb-4">Apply for: @Model.Position</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <form asp-action="CareersApply" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Phone" class="form-label"></label>
+            <input asp-for="Phone" class="form-control" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Position" class="form-label"></label>
+            <input asp-for="Position" class="form-control" readonly />
+        </div>
+        <div class="mb-3">
+            <label asp-for="ResumeFile" class="form-label"></label>
+            <input asp-for="ResumeFile" type="file" class="form-control" accept=".pdf,.doc,.docx" />
+            <span asp-validation-for="ResumeFile" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

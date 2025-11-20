@@ -1,0 +1,122 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|c:\\users\\dell\\onedrive\\desktop\\hrms\\hrms\\hrms\\controllers\\adminhomecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|solutionrelative:hrms\\controllers\\adminhomecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|c:\\users\\dell\\onedrive\\desktop\\hrms\\hrms\\hrms\\views\\adminhome\\leavesedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|solutionrelative:hrms\\views\\adminhome\\leavesedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|c:\\users\\dell\\onedrive\\desktop\\hrms\\hrms\\hrms\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|solutionrelative:hrms\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|c:\\users\\dell\\onedrive\\desktop\\hrms\\hrms\\hrms\\views\\adminhome\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|solutionrelative:hrms\\views\\adminhome\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|c:\\users\\dell\\onedrive\\desktop\\hrms\\hrms\\hrms\\views\\adminhome\\employees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|solutionrelative:hrms\\views\\adminhome\\employees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|c:\\users\\dell\\onedrive\\desktop\\hrms\\hrms\\hrms\\views\\adminhome\\leavesindex.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6AE6535F-3F6E-442E-9E60-5A698B2B3D02}|Hrms\\Hrms.csproj|solutionrelative:hrms\\views\\adminhome\\leavesindex.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Hrms\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Hrms\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAF4BAADAlpmZmZklwHEBAABXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:08:42.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\Index.cshtml",
+              "RelativeDocumentMoniker": "Hrms\\Views\\AdminHome\\Index.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\Index.cshtml",
+              "RelativeToolTip": "Hrms\\Views\\AdminHome\\Index.cshtml",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAQwHQAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-19T10:05:39.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Employees.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\Employees.cshtml",
+              "RelativeDocumentMoniker": "Hrms\\Views\\AdminHome\\Employees.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\Employees.cshtml",
+              "RelativeToolTip": "Hrms\\Views\\AdminHome\\Employees.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAEAlwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-19T09:52:57.341Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LeavesIndex.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\LeavesIndex.cshtml",
+              "RelativeDocumentMoniker": "Hrms\\Views\\AdminHome\\LeavesIndex.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\LeavesIndex.cshtml",
+              "RelativeToolTip": "Hrms\\Views\\AdminHome\\LeavesIndex.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAABQPQgAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-19T09:36:05.391Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminHomeController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Controllers\\AdminHomeController.cs",
+              "RelativeDocumentMoniker": "Hrms\\Controllers\\AdminHomeController.cs",
+              "ToolTip": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Controllers\\AdminHomeController.cs",
+              "RelativeToolTip": "Hrms\\Controllers\\AdminHomeController.cs",
+              "ViewState": "AgIAALkAAABAaWZmZiYswNUAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T08:53:13.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LeavesEdit.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\LeavesEdit.cshtml",
+              "RelativeDocumentMoniker": "Hrms\\Views\\AdminHome\\LeavesEdit.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\OneDrive\\Desktop\\HRMS\\Hrms\\Hrms\\Views\\AdminHome\\LeavesEdit.cshtml",
+              "RelativeToolTip": "Hrms\\Views\\AdminHome\\LeavesEdit.cshtml",
+              "ViewState": "AgIAAAIAAADAZ2ZmZmb0vwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-19T10:17:44.785Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

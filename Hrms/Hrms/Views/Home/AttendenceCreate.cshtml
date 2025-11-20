@@ -1,0 +1,73 @@
+﻿@model Hrms.Models.UserModels.Attendence
+@{
+    ViewBag.Title = "Add/Edit Attendance";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // If editing → use existing status else default = Present
+    string status = Model?.Status ?? "Present";
+}
+<!-- Hero Section -->
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/pexels-atbo-66986-245240.jpg")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-7 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Record Employee <strong>Attendance</strong> Seamlessly
+                </h1>
+
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Add daily attendance, track timings, and maintain accurate work records — all through your HRMS-powered Attendance Management System.
+                </p>
+
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="#" class="btn btn-primary py-3 px-4 mr-3">Mark Attendance</a>
+                    <a href="#" class="text-white">View Attendance History</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+<h2>@ViewBag.Title</h2>
+
+<form method="post" asp-action="@ViewBag.Action">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label>Employee</label>
+        @Html.DropDownList("EmployeeId", (SelectList)ViewBag.Employees, "Select Employee",
+        new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <input type="date" name="Date" class="form-control"
+               value="@(Model?.Date?.ToString("yyyy-MM-dd"))" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Check-In</label>
+        <input type="time" name="CheckIn" class="form-control"
+               value="@Model?.CheckIn?.ToString("HH:mm")" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Check-Out</label>
+        <input type="time" name="CheckOut" class="form-control"
+               value="@Model?.CheckOut?.ToString("HH:mm")" required />
+    </div>
+
+    <!-- STATUS DROPDOWN (ERROR-FREE) -->
+    <div class="mb-3">
+        <label>Status</label>
+
+        @Html.DropDownList("Status", (SelectList)ViewBag.StatusList, "Select Status",
+                new { @class = "form-control" })
+
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-action="AttendenceIndex">Cancel</a>
+</form>
+</div>

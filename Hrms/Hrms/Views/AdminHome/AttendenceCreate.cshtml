@@ -1,0 +1,50 @@
+﻿@model Hrms.Models.UserModels.Attendence
+@{
+    ViewBag.Title = "Add/Edit Attendance";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // If editing → use existing status else default = Present
+    string status = Model?.Status ?? "Present";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<form method="post" asp-action="@ViewBag.Action">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label>Employee</label>
+        @Html.DropDownList("EmployeeId", (SelectList)ViewBag.Employees, "Select Employee",
+            new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <input type="date" name="Date" class="form-control"
+               value="@(Model?.Date?.ToString("yyyy-MM-dd"))" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Check-In</label>
+        <input type="time" name="CheckIn" class="form-control"
+               value="@Model?.CheckIn?.ToString("HH:mm")" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Check-Out</label>
+        <input type="time" name="CheckOut" class="form-control"
+               value="@Model?.CheckOut?.ToString("HH:mm")" required />
+    </div>
+
+    <!-- STATUS DROPDOWN (ERROR-FREE) -->
+    <div class="mb-3">
+        <label>Status</label>
+        
+            @Html.DropDownList("Status", (SelectList)ViewBag.StatusList, "Select Status",
+                        new { @class = "form-control" })
+        
+    </div>
+
+    <button class="btn btn-primary">Save</button>
+    <a class="btn btn-secondary" asp-action="AttendenceIndex">Cancel</a>
+</form>

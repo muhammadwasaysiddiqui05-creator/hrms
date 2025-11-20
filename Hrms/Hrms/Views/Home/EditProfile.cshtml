@@ -1,0 +1,103 @@
+﻿@model Hrms.Models.UserModels.User
+@{
+    ViewBag.Title = "Edit Profile & Change Password";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="templateux-cover" style="background-image: url('@Url.Content("~/images/hero_1.jpg")');">
+    <div class="container">
+        <div class="row align-items-lg-center">
+            <div class="col-lg-6 order-lg-1">
+                <h1 class="heading mb-3 text-white" data-aos="fade-up">
+                    Welcome, <strong>@Model.FullName</strong>
+                </h1>
+                <p class="lead mb-5 text-white" data-aos="fade-up" data-aos-delay="100">
+                    Manage your profile, attendance, leaves, and more — all in one place.
+                </p>
+                <p data-aos="fade-up" data-aos-delay="200">
+                    <a href="@Url.Action("EditProfile", "UserHome")" class="btn btn-primary py-3 px-4 mr-3">Edit Profile</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- ================= PROFILE EDIT ================= -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="mb-3">Edit Profile</h3>
+                    <form asp-action="EditProfile" asp-controller="Home" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <!-- Profile Image -->
+                        <div class="mb-3">
+                            <label class="form-label">Profile Image</label>
+                            <input type="file" asp-for="ImageFile" class="form-control" />
+                            <img id="previewImg"
+                                 src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : Url.Content("~/images/person_.jpg"))"
+                                 class="mt-2 rounded-circle border"
+                                 style="width:120px; height:120px; object-fit:cover;" />
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Full Name</label>
+                            <input asp-for="FullName" class="form-control" required />
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" required readonly />
+                        </div>
+
+                        <!-- Password with change toggle -->
+
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Password</label>
+                            <input asp-for="Password" class="form-control" required />
+                        </div>
+                        <!-- Phone -->
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Phone</label>
+                            <input asp-for="Phone" class="form-control" />
+                        </div>
+
+                        <!-- Department -->
+                        <div class="mb-3 text-start">
+                            <label class="form-label">Department</label>
+                            <input asp-for="Department" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a href="@Url.Action("Profile", "Home")" class="btn btn-secondary ms-2">Cancel</a>
+                    </form>
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const imgInput = document.querySelector('input[type="file"][name="ImageFile"]');
+        const previewImg = document.getElementById('previewImg');
+
+        imgInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    previewImg.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

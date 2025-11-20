@@ -1,0 +1,137 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4"> Admin Dashboard</h2>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3 shadow-sm">
+            <div class="card-body">
+                <h5>Total Employees</h5>
+                <h3>@ViewBag.TotalEmployees</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3 shadow-sm">
+            <div class="card-body">
+                <h5>Total Leaves</h5>
+                <h3>@ViewBag.TotalLeaves</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3 shadow-sm">
+            <div class="card-body">
+                <h5>Total Attendances</h5>
+                <h3>@ViewBag.TotalAttendances</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3 shadow-sm">
+            <div class="card-body">
+                <h5>Total Admins</h5>
+                <h3>@ViewBag.TotalAdmins</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                Employees vs Admins
+            </div>
+            <div class="card-body">
+                <canvas id="employeeAdminChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                Leaves & Attendances
+            </div>
+            <div class="card-body">
+                <canvas id="leavesAttendanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Employees Table -->
+<h4>Recent Employees</h4>
+<div class="table-responsive">
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Joined On</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emp in ViewBag.RecentUsers)
+            {
+                <tr>
+                    <td>@emp.FullName</td>
+                    <td>@emp.Email</td>
+                    <td>@emp.DateCreated.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Employees vs Admins Chart
+    const ctx1 = document.getElementById('employeeAdminChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+            labels: ['Employees', 'Admins'],
+            datasets: [{
+                label: 'Users',
+                data: [@ViewBag.TotalEmployees, @ViewBag.TotalAdmins],
+                backgroundColor: ['#007bff', '#dc3545'],
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // Leaves & Attendances Chart
+    const ctx2 = document.getElementById('leavesAttendanceChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Leaves', 'Attendances'],
+            datasets: [{
+                label: 'Count',
+                data: [@ViewBag.TotalLeaves, @ViewBag.TotalAttendances],
+                backgroundColor: ['#28a745', '#ffc107']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
